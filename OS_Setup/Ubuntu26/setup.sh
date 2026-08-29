@@ -82,8 +82,8 @@ chown $USER_ID:$USER_ID /home/$USER_ID/initVSCodeTunnel.sh && chmod 755 /home/$U
 echo "VSCode Remote Tunnel setup completed."
 
 # Claude Code Setup
-## Claude Codeのインストール
-curl -fsSL https://claude.ai/install.sh | bash
+# ## Claude Codeのインストール(ユーザー権限で実行する必要があります)
+# curl -fsSL https://claude.ai/install.sh | bash
 
 
 # セットアップ完了メッセージと30秒後の再起動案内
