@@ -37,6 +37,14 @@ echo "alias vi='vim'" >> /etc/bash.bashrc
 diff /etc/profile /etc/profile.org
 diff /etc/bash.bashrc /etc/bash.bashrc.org
 
+## ログイン時のメッセージをカスタマイズ
+chmod -x /etc/update-motd.d/* 2>/dev/null || true
+cat > /etc/update-motd.d/00-custom-motd << 'EOF'
+#!/bin/bash
+echo "Login $(hostname)"
+EOF
+chmod +x /etc/update-motd.d/00-custom-motd
+
 echo "basic setup completed."
 
 # Docker関連セットアップ
@@ -46,12 +54,15 @@ snap install docker
 groupadd docker
 gpasswd -a $USER_ID docker
 echo "alias docker-compose='docker compose'" >> /etc/bash.bashrc
-## docker-compose bash completionの有効化
-curl -L https://raw.githubusercontent.com/docker/compose/$(docker compose version --short)/contrib/completion/bash/docker-compose -o /etc/bash_completion.d/docker-compose
+## docker-compose bash completionの有効化（docker composが存在する場合のみ）
+# if command -v docker compose &> /dev/null; then
+#   COMPOSE_VERSION=$(docker compose version --short 2>/dev/null) || COMPOSE_VERSION="latest"
+#   curl -L "https://raw.githubusercontent.com/docker/compose/${COMPOSE_VERSION}/contrib/completion/bash/docker-compose" -o /etc/bash_completion.d/docker-compose 2>/dev/null || true
+# fi
 echo "docker setup completed."
 
 # GitHub Setup
-snap install gh
+snap install gh --classic
 snap install actionlint
 snap install shellcheck
 
